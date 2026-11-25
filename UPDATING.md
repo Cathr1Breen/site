@@ -21,7 +21,7 @@ Every change you save on GitHub goes live in about two minutes. You can make all
 - **Edit jobs:** `data/experience.yaml`
 - **Edit boards and service:** `data/service.yaml`
 - **Edit "What I do," skills, education, or news:** `data/skills.yaml`
-- **Edit selected work:** `data/projects.yaml`
+- **Edit career highlights:** `data/highlights.yaml`
 - **Replace your CV:** upload a new PDF to `static/files/` named `Catherine_Breen_CV.pdf`
 - **Replace your photo:** upload to `static/images/` named `cathy-breen.jpg`
 

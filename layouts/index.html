@@ -5,20 +5,57 @@
       <p class="eyebrow">{{ site.Params.role }}</p>
       <h1>Cathy Breen</h1>
       <p class="tagline">{{ site.Params.tagline }}</p>
+      <ul class="areas-line" aria-label="What I do">
+        {{ range site.Data.skills.areas }}<li>{{ .name }}</li>{{ end }}
+      </ul>
       <p class="hero-actions">
         <a class="btn" href="{{ (site.GetPage "/contact").RelPermalink }}">Work with me</a>
-        <a class="btn btn-ghost" href="{{ (site.GetPage "/experience").RelPermalink }}">See my experience</a>
+        <a class="btn btn-ghost" href="{{ (site.GetPage "/blog").RelPermalink }}">Read the blog</a>
       </p>
     </div>
     <img class="portrait" src="{{ site.Params.photo | relURL }}" alt="Portrait of Cathy Breen" width="360" height="540">
   </div>
 </section>
 
-<section class="wrap areas" aria-labelledby="what">
-  <h2 id="what">What I do</h2>
+{{ $posts := where site.RegularPages "Section" "blog" }}
+{{ with $posts }}
+<section class="writing" aria-labelledby="writing">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="writing">Latest writing</h2>
+      <a href="{{ (site.GetPage "/blog").RelPermalink }}">All posts →</a>
+    </div>
+    {{ $rest := after 1 $posts }}
+    <div class="writing-grid{{ if not $rest }} single{{ end }}">
+      {{ range first 1 $posts }}
+      <article class="feature">
+        <p class="date">{{ .Date.Format "January 2, 2006" }}</p>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p class="excerpt">{{ .Plain | truncate 360 }}</p>
+        <a class="read" href="{{ .RelPermalink }}">Read the post →</a>
+      </article>
+      {{ end }}
+      {{ with $rest }}
+      <ul class="more-posts">
+        {{ range first 4 . }}
+        <li>
+          <p class="date">{{ .Date.Format "January 2, 2006" }}</p>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <p>{{ .Summary | plainify }}</p>
+        </li>
+        {{ end }}
+      </ul>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<section class="wrap" aria-labelledby="highlights">
+  <h2 id="highlights">Career highlights</h2>
   <ul class="area-grid">
-    {{ range site.Data.skills.areas }}
-    <li><h3>{{ .name }}</h3><p>{{ .text }}</p></li>
+    {{ range site.Data.highlights }}
+    <li><h3>{{ .title }}</h3><p>{{ .text }}</p></li>
     {{ end }}
   </ul>
 </section>
@@ -36,30 +73,8 @@
         <li><span class="date">{{ .date }}</span> {{ .text }}</li>
         {{ end }}
       </ul>
-      <h2>Latest writing</h2>
-      {{ range first 3 (where site.RegularPages "Section" "blog") }}
-      <article class="post-card">
-        <a href="{{ .RelPermalink }}"><h3>{{ .Title }}</h3></a>
-        <p class="date">{{ .Date.Format "January 2, 2006" }}</p>
-        <p>{{ .Summary | plainify }}</p>
-      </article>
-      {{ end }}
-      <p><a href="{{ (site.GetPage "/blog").RelPermalink }}">All posts →</a></p>
     </aside>
   </div>
-</section>
-
-<section class="wrap" aria-labelledby="work">
-  <h2 id="work">Selected work</h2>
-  <ul class="project-grid">
-    {{ range site.Data.projects }}
-    <li>
-      <h3>{{ .name }}</h3>
-      <p class="meta">{{ .where }} · {{ .years }}</p>
-      <p>{{ .text }}</p>
-    </li>
-    {{ end }}
-  </ul>
 </section>
 
 <section class="cta">
