@@ -1,0 +1,15 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Params.shortName }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+{{ $css := resources.Get "css/style.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ if site.Params.mysite.discovery }}
+<meta name="generator" content="GaryKing.org/mysite">
+{{ if .IsHome }}
+<script type="application/ld+json">
+{{ dict "@context" "https://schema.org" "@type" "Person" "name" "Catherine Breen" "alternateName" "Cathy Breen" "jobTitle" site.Params.role "worksFor" (dict "@type" "Organization" "name" "Birch Consulting") "url" site.BaseURL "email" (printf "mailto:%s" site.Params.email) "sameAs" (slice "https://www.linkedin.com/in/catherine-breen-5a42153b/") "alumniOf" (slice "Georgetown University" "Colby College") "knowsLanguage" (slice "English" "Russian" "Spanish") | jsonify | safeJS }}
+</script>
+{{ end }}
+{{ end }}

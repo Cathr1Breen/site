@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-name">Cathy Breen · Birch Consulting</p>
+      <p><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a> · {{ site.Params.location }}{{ range site.Params.links }} · <a href="{{ .url }}" rel="me">{{ .name }}</a>{{ end }}</p>
+    </div>
+    {{ if site.Params.mysite.credit }}
+    <p class="credit">Created using <a href="https://GaryKing.org/mysite">GaryKing.org/mysite</a></p>
+    {{ end }}
+  </div>
+</footer>

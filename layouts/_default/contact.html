@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="wrap page narrow">
+  <header class="page-head"><h1>{{ .Title }}</h1></header>
+  <div class="prose">{{ .Content }}</div>
+  <div class="contact-box">
+    {{ with site.Params.booking }}
+    <p><a class="btn" href="{{ . }}">Book a time to talk</a></p>
+    {{ end }}
+    <p><strong>Email:</strong> <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+    <p><strong>Based in:</strong> {{ site.Params.location }}, working with clients in the US and abroad</p>
+    <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/catherine-breen-5a42153b/">Catherine Breen</a></p>
+  </div>
+</section>
+{{ end }}

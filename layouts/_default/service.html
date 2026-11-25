@@ -1,0 +1,13 @@
+{{ define "main" }}
+<section class="wrap page narrow">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ .Description }}</p>
+  </header>
+  <ul class="service">
+    {{ range site.Data.service }}
+    <li><h2>{{ .role }}</h2><p class="meta">{{ .org }} · {{ .years }}</p></li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

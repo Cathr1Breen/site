@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="wrap page narrow">
+  <header class="page-head">
+    {{ if eq .Section "blog" }}<p class="eyebrow"><a href="{{ (site.GetPage "/blog").RelPermalink }}">Blog</a></p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ if eq .Section "blog" }}<p class="date">{{ .Date.Format "January 2, 2006" }} · Cathy Breen</p>{{ end }}
+  </header>
+  <div class="prose">{{ .Content }}</div>
+  {{ if eq .Section "blog" }}<p class="back"><a href="{{ (site.GetPage "/blog").RelPermalink }}">← All posts</a></p>{{ end }}
+</article>
+{{ end }}

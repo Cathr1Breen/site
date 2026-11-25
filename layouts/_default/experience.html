@@ -1,0 +1,32 @@
+{{ define "main" }}
+<section class="wrap page">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ .Description }} <a href="{{ site.Params.resume | relURL }}">Download my CV (PDF)</a>.</p>
+  </header>
+  <ol class="timeline">
+    {{ range site.Data.experience }}
+    <li>
+      <p class="years">{{ .years }}</p>
+      <div>
+        <h2>{{ .title }}</h2>
+        <p class="meta">{{ .org }}</p>
+        {{ with .points }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+      </div>
+    </li>
+    {{ end }}
+  </ol>
+  <div class="two-col lower">
+    <div>
+      <h2>Education</h2>
+      <ul class="plain">
+        {{ range site.Data.skills.education }}<li><strong>{{ .degree }}</strong><br>{{ .school }}</li>{{ end }}
+      </ul>
+    </div>
+    <div>
+      <h2>Skills and languages</h2>
+      <ul class="tags">{{ range site.Data.skills.skills }}<li>{{ . }}</li>{{ end }}</ul>
+    </div>
+  </div>
+</section>
+{{ end }}

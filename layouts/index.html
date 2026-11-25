@@ -1,0 +1,71 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">{{ site.Params.role }}</p>
+      <h1>Cathy Breen</h1>
+      <p class="tagline">{{ site.Params.tagline }}</p>
+      <p class="hero-actions">
+        <a class="btn" href="{{ (site.GetPage "/contact").RelPermalink }}">Work with me</a>
+        <a class="btn btn-ghost" href="{{ (site.GetPage "/experience").RelPermalink }}">See my experience</a>
+      </p>
+    </div>
+    <img class="portrait" src="{{ site.Params.photo | relURL }}" alt="Portrait of Cathy Breen" width="360" height="540">
+  </div>
+</section>
+
+<section class="wrap areas" aria-labelledby="what">
+  <h2 id="what">What I do</h2>
+  <ul class="area-grid">
+    {{ range site.Data.skills.areas }}
+    <li><h3>{{ .name }}</h3><p>{{ .text }}</p></li>
+    {{ end }}
+  </ul>
+</section>
+
+<section class="band">
+  <div class="wrap two-col">
+    <div class="bio">
+      <h2>About</h2>
+      {{ .Content }}
+    </div>
+    <aside class="side">
+      <h2>News</h2>
+      <ul class="news">
+        {{ range site.Data.skills.news }}
+        <li><span class="date">{{ .date }}</span> {{ .text }}</li>
+        {{ end }}
+      </ul>
+      <h2>Latest writing</h2>
+      {{ range first 3 (where site.RegularPages "Section" "blog") }}
+      <article class="post-card">
+        <a href="{{ .RelPermalink }}"><h3>{{ .Title }}</h3></a>
+        <p class="date">{{ .Date.Format "January 2, 2006" }}</p>
+        <p>{{ .Summary | plainify }}</p>
+      </article>
+      {{ end }}
+      <p><a href="{{ (site.GetPage "/blog").RelPermalink }}">All posts →</a></p>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="work">
+  <h2 id="work">Selected work</h2>
+  <ul class="project-grid">
+    {{ range site.Data.projects }}
+    <li>
+      <h3>{{ .name }}</h3>
+      <p class="meta">{{ .where }} · {{ .years }}</p>
+      <p>{{ .text }}</p>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+
+<section class="cta">
+  <div class="wrap cta-inner">
+    <p>Facing a growth moment, a leadership transition, or a new office to stand up?</p>
+    <a class="btn btn-light" href="{{ (site.GetPage "/contact").RelPermalink }}">Let's talk</a>
+  </div>
+</section>
+{{ end }}

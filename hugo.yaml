@@ -1,0 +1,54 @@
+baseURL: "https://cathr1breen.github.io/site/"
+languageCode: en-us
+title: "Cathy Breen | Birch Consulting"
+relativeURLs: false
+enableRobotsTXT: false
+
+params:
+  name: "Catherine (Cathy) Breen"
+  shortName: "Cathy Breen"
+  role: "Founder and Principal, Birch Consulting"
+  tagline: "I help universities, research institutes, and mission-driven organizations, from Boston to Kyiv, turn strategy into execution."
+  location: "Boston and New York"
+  email: "catherine1breen@gmail.com"
+  photo: "images/cathy-breen.jpg"
+  resume: "files/Catherine_Breen_CV.pdf"
+  booking: ""   # Calendly link goes here once it's ready
+  description: "Cathy Breen advises universities, research institutes, and nonprofits on institutional strategy, governance, and operations through Birch Consulting."
+  links:
+    - name: LinkedIn
+      url: "https://www.linkedin.com/in/catherine-breen-5a42153b/"
+  mysite:
+    credit: true
+    discovery: true
+    design:
+      concept: "Owner-supplied reference (danajamesmwangi.com): warm, confident, text-led; tighter homepage"
+
+menus:
+  main:
+    - name: About
+      pageRef: /
+      weight: 1
+    - name: Experience
+      pageRef: /experience
+      weight: 2
+    - name: Service
+      pageRef: /service
+      weight: 3
+    - name: Blog
+      pageRef: /blog
+      weight: 4
+    - name: Work with me
+      pageRef: /contact
+      weight: 5
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: false
+    extensions:
+      typographer:
+        disable: false
+
+taxonomies: {}
+disableKinds: ["taxonomy", "term"]
