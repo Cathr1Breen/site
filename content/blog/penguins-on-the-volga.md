@@ -1,0 +1,15 @@
+---
+title: "Penguins on the Volga"
+date: 2025-02-23
+summary: "A winter privatization auction on a collective farm, from the anthology Once Upon a Russia: Voices From a Vanished Era."
+---
+
+*This essay first appeared in* Once Upon a Russia: Voices From a Vanished Era, *edited by Steven A. Fisher (Forest Cat Press, 2025), an anthology of more than 100 personal essays and reflections from foreigners who lived, worked, or traveled in Russia during the 1990s and 2000s.*
+
+*Catherine Breen worked in Moscow and Nizhny Novgorod for the International Finance Corporation (IFC) from 1993–1998. She returned to Russia to visit and for work several times thereafter, most recently in the fall of 2017.*
+
+"Penguins!" shouted the student excitedly, as she peered out the frost-covered window of our weathered UAZ van. A star pupil in her second year of law school at the local state university, Sveta had joined our team as an intern on a US-funded agricultural land privatization project. We were headed out to a collective farm where we would conduct our next privatization auction, allowing locals to acquire ownership of land plots and equipment through a voucher system.
+
+As we rumbled alongside the frozen Volga river, another student leaned over and said, "Those are not penguins, silly girl. Those are men hunched over ice fishing." All the students in the van laughed. Sveta stuck out her lower lip and sat back in her seat. Sveta, with her high heeled boots, long red nails, and ruffled silk blouse, seemed more out of place in this van than me, a young American from the suburbs of Boston whose main experience with agriculture had been selling fresh produce at a summer farm stand as a teen. I spoke fluent Russian, however, and was dressed appropriately for the subzero temps. Bundled in my mom's battered fur coat from the 1970s, rabbit ushanka pulled on tight over my ears, and heavy snow boots, I painted a near perfect picture of a young Soviet bureaucrat. So much so that when we arrived at the farm, the locals mistook me for one of their own and pulled me aside. "How could you let this young American dressed like a hooker come to tell us what to do with our land?" the farmers asked. "Do you really think she can help us?" they snorted. "Is she married?" another from the crowd shouted. "I would like to move to America!" Everyone laughed. I explained that the student interns, including Sveta, were from the local university and were in fact here to help the farmers.
+
+As the day unfolded, the students huddled with the farmers in the drafty meeting hall, furrowed brows betraying the effort of translating the thick privatization manuals into practical advice. The farmers, skeptical at first, bombarded them with questions—some pointed, some laced with good-natured teasing. But as Sveta expertly explained how the vouchers could be combined to buy larger plots, her long red nails tapping the table for emphasis, the mood shifted. "These Americans," one farmer finally admitted, rubbing his stubbled chin, "they're not just here to steal from us."
