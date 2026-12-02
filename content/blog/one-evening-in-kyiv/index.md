@@ -22,4 +22,4 @@ The women huddled together, chatting and watching the alert on their phones. The
 
 After a while the alert ended. The women put their phones away, and the girl climbed down from the bunk and took her mother's hand. I followed them out and continued on to the metro. I thought about the stylist, who could see the war in the hair of the women who sat in her chair. The girl on the bunk did not seem to carry it yet. I hoped she never would.
 
-![A young girl in a light blue jacket and glasses sits on a small orange bench beside wooden bunk beds in a Kyiv school bomb shelter.](shelter.jpg)
+![A young girl in a light blue jacket and glasses sits on a small orange bench beside wooden bunk beds in a Kyiv school bomb shelter.](shelter-blurred.jpg)
