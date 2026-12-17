@@ -1,16 +1,17 @@
-/* Birch Consulting: warm paper, birch-bark charcoal, deep forest accent. Light mode only. */
+/* Birch Consulting, flip-book look: plain white page, strong black type, Jost, one lagoon-blue accent. Light mode only. */
+@font-face { font-family: "Jost"; src: url("../fonts/Jost-Variable.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
 :root {
-  --paper: #faf7f2;
-  --paper-2: #f1ece3;
-  --ink: #23211e;
-  --muted: #5d5850;
-  --line: #ddd5c8;
-  --accent: #2e5a4c;
-  --accent-dark: #22443a;
-  --accent-soft: #e3ece7;
-  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --wrap: 1080px;
+  --paper: #fff;
+  --paper-2: #f5f5f5;
+  --ink: #111;
+  --muted: #555;
+  --line: #ddd;
+  --accent: #0b7285;
+  --accent-dark: #085967;
+  --accent-soft: #e4f1f3;
+  --serif: Jost, "Century Gothic", Futura, sans-serif;
+  --sans: Jost, "Century Gothic", Futura, sans-serif;
+  --wrap: 1160px;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -30,7 +31,7 @@ p { margin: 0 0 1em; }
 .skip:focus { left: 8px; }
 
 /* Header */
-.site-header { border-bottom: 1px solid var(--line); background: var(--paper); }
+.site-header { border-bottom: 2px solid var(--ink); background: var(--paper); }
 .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
 .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--ink); text-decoration: none; display: flex; flex-direction: column; line-height: 1.1; }
 .brand-sub { font-family: var(--sans); font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-top: 3px; }
@@ -157,3 +158,85 @@ section { padding: 28px 0; }
   .writing-grid.single .feature { max-width: 820px; }
 }
 .writing + section { padding-top: 40px; padding-bottom: 36px; }
+
+/* Home page flip-book (from Katalina Toth's mysite preview 1) */
+.fb-hero { padding: 40px 0 20px; }
+.fb-hero h1 { font-size: 56px; line-height: 1; margin: 0 0 10px; }
+.fb-one { font-size: 21px; max-width: 720px; margin: 0 0 30px; }
+.fb-cols { display: grid; grid-template-columns: 1fr 240px; gap: 40px; align-items: start; }
+.fb-lab { display: inline-block; background: var(--ink); color: var(--paper); font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; padding: 5px 10px; line-height: 1; margin: 0 0 18px; }
+.fb-book { position: relative; height: 380px; perspective: 1600px; margin: 4px 0 0 10px; }
+.fb-pg { position: absolute; inset: 0; background: var(--paper); border: 2px solid var(--ink); padding: 26px 30px; display: grid; grid-template-columns: 1fr 170px; gap: 20px; transform-origin: left center; transform: translate(calc(var(--i) * -1px), calc(var(--i) * 1px)); z-index: calc(30 - var(--i)); transition: transform .7s cubic-bezier(.3,.7,.3,1), opacity .5s; backface-visibility: hidden; }
+.fb-book.riffle .fb-pg { transition-duration: .22s; }
+.fb-pg.turned { transform: rotateY(-105deg) translate(0,0); opacity: 0; pointer-events: none; }
+.fb-yr { display: inline-block; background: var(--ink); color: var(--paper); font-weight: 600; font-size: 13px; letter-spacing: .12em; padding: 4px 8px; line-height: 1; margin-bottom: 12px; }
+.fb-pg h2 { font-size: 24px; line-height: 1.15; margin: 0 0 4px; }
+.fb-org { font-size: 16px; color: var(--muted); margin: 0 0 10px; }
+.fb-pg p { margin: 0 0 12px; font-size: 15px; line-height: 1.45; }
+.fb-links a, .fb-ln a, .fb-more a { color: var(--ink); text-decoration: none; font-weight: 500; }
+.fb-links a { font-size: 14px; margin-right: 12px; }
+.fb-links a:hover, .fb-ln a:hover, .fb-more a:hover { text-decoration: underline; }
+.fb-n { position: absolute; left: 30px; bottom: 12px; font-size: 12px; color: var(--muted); letter-spacing: .1em; }
+.fb-sk { align-self: center; }
+.fb-sk svg { width: 100%; height: auto; display: block; }
+.fb-sk path { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--l, 420); stroke-dashoffset: var(--l, 420); }
+.fb-pg.cur .fb-sk path { animation: fb-draw 1.3s ease forwards; }
+.fb-pg.cur .fb-sk path:nth-child(2) { animation-delay: .15s; } .fb-pg.cur .fb-sk path:nth-child(3) { animation-delay: .3s; }
+.fb-pg.cur .fb-sk path:nth-child(4) { animation-delay: .45s; } .fb-pg.cur .fb-sk path:nth-child(5) { animation-delay: .6s; }
+.fb-pg.cur .fb-sk path:nth-child(6) { animation-delay: .75s; } .fb-pg.cur .fb-sk path:nth-child(7) { animation-delay: .9s; }
+.fb-pg.cur .fb-sk path:nth-child(n+8) { animation-delay: 1.05s; }
+@keyframes fb-draw { to { stroke-dashoffset: 0; } }
+.fb-corner { position: absolute; z-index: 40; right: -2px; bottom: -2px; width: 64px; height: 64px; border: 0; padding: 0; cursor: pointer; background: linear-gradient(135deg, transparent 50%, var(--accent) 50%); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.fb-corner::after { content: ""; position: absolute; right: 0; bottom: 0; width: 64px; height: 64px; background: linear-gradient(135deg, transparent 50%, #fff 50%, #e7e7e7 100%); clip-path: polygon(0 100%, 100% 0, 0 0); }
+.fb-corner:hover::after, .fb-corner:focus-visible::after { transform: translate(-4px, -4px); }
+.fb-ctl { margin: 16px 0 0 10px; font-size: 14px; display: flex; gap: 18px; align-items: center; }
+.fb-ctl button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); }
+.fb-ctl button:hover, .fb-ctl button:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.fb-cnt { color: var(--muted); letter-spacing: .1em; }
+.fb-photo { width: 100%; max-width: 240px; height: auto; display: block; border: 2px solid var(--ink); }
+.fb-ln { margin: 14px 0 0; font-size: 15px; }
+.fb-ln a { display: block; margin: 4px 0; }
+.fb-sm { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+.fb-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.fb-sec { padding: 40px 0 10px; border-top: 2px solid var(--ink); }
+.fb-sec p { max-width: 760px; }
+.fb-prose p { margin: 0 0 16px; }
+.fb-row { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 12px 0; border-top: 1px solid var(--line); }
+.fb-row:first-of-type { border-top: 0; }
+.fb-row h3 { margin: 0 0 2px; font-size: 18px; }
+.fb-row h3 a { color: var(--ink); text-decoration: none; }
+.fb-row h3 a:hover { color: var(--accent); }
+.fb-row p { font-size: 15px; margin: 0 0 4px; }
+.fb-d { font-size: 14px; letter-spacing: .06em; padding-top: 3px; }
+.fb-now { color: var(--accent); font-weight: 600; }
+.fb-aside .fb-row { grid-template-columns: 1fr; gap: 2px; }
+.fb-aside h4 { margin: 0 0 6px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+.fb-aside p { font-size: 15px; margin: 0 0 14px; }
+.fb-plain { list-style: none; margin: 0 0 18px; padding: 0; }
+.fb-plain li { padding: 6px 0; margin: 0; border-top: 1px solid var(--line); font-size: 15px; }
+.fb-plain li:first-child { border-top: 0; }
+.fb-hl h3 { margin: 0 0 4px; font-size: 18px; }
+.fb-hl p { font-size: 15px; }
+.fb-more { margin-top: 8px; }
+.fb-in-wait { opacity: 0; transform: translateY(14px); }
+.fb-in { opacity: 1; transform: none; transition: opacity .45s ease, transform .45s ease; }
+@media (max-width: 900px) {
+  .fb-cols { grid-template-columns: 1fr; }
+  .fb-photo { max-width: 180px; }
+  .fb-hero h1 { font-size: 44px; }
+}
+@media (max-width: 599px) {
+  .fb-hero h1 { font-size: 36px; }
+  .fb-book { height: auto; perspective: none; margin: 0; }
+  .fb-ctl, .fb-corner { display: none; }
+  .fb-book .fb-pg { position: static; grid-template-columns: 1fr 110px; gap: 12px; padding: 16px 16px 14px; transform: none !important; margin: 0 0 12px; opacity: 1 !important; pointer-events: auto; }
+  .fb-book .fb-n { position: static; display: block; margin-top: 6px; }
+  .fb-book .fb-pg h2 { font-size: 19px; }
+  .fb-book .fb-sk path { stroke-dashoffset: 0 !important; animation: none !important; }
+  .fb-row { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fb-pg, .fb-corner::after { transition: none; }
+  .fb-sk path { stroke-dashoffset: 0; animation: none !important; }
+  .fb-in-wait { opacity: 1; transform: none; }
+}

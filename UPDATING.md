@@ -22,6 +22,7 @@ Every change you save on GitHub goes live in about two minutes. You can make all
 - **Edit boards and service:** `data/service.yaml`
 - **Edit "What I do," skills, education, or news:** `data/skills.yaml`
 - **Edit career highlights:** `data/highlights.yaml`
+- **Edit the flip-book pages on the home page:** `data/flipbook.yaml` (one page per position, newest first; `post:` is the file name of a related blog post, without `.md`)
 - **Replace your CV:** upload a new PDF to `static/files/` named `Catherine_Breen_CV.pdf`
 - **Replace your photo:** upload to `static/images/` named `cathy-breen.jpg`
 

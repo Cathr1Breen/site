@@ -1,86 +1,186 @@
 {{ define "main" }}
-<section class="hero">
-  <div class="wrap hero-inner">
-    <div class="hero-text">
-      <p class="eyebrow">{{ site.Params.role }}</p>
-      <h1>Cathy Breen</h1>
-      <p class="tagline">{{ site.Params.tagline }}</p>
-      <ul class="areas-line" aria-label="What I do">
-        {{ range site.Data.skills.areas }}<li>{{ .name }}</li>{{ end }}
-      </ul>
-      <p class="hero-actions">
-        <a class="btn" href="{{ (site.GetPage "/contact").RelPermalink }}">Work with me</a>
-        <a class="btn btn-ghost" href="{{ (site.GetPage "/blog").RelPermalink }}">Read the blog</a>
-      </p>
+{{ $contact := site.GetPage "/contact" }}
+{{ $blog := site.GetPage "/blog" }}
+{{ $cv := site.Params.resume | relURL }}
+{{ $pages := site.Data.flipbook }}
+{{ $n := len $pages }}
+
+<section class="fb-hero">
+  <div class="wrap">
+    <h1>Cathy Breen</h1>
+    <p class="fb-one">{{ site.Params.tagline }}</p>
+    <div class="fb-cols">
+      <div>
+        <span class="fb-lab">Engagements, 1993 to today</span>
+        <div class="fb-book" id="fb-book" aria-label="A flip-book with one page per position, newest first">
+          {{ range $i, $p := $pages }}
+          <article class="fb-pg" style="--i:{{ $i }}">
+            <div>
+              <span class="fb-yr">{{ $p.years }}</span>
+              <h2>{{ $p.title }}</h2>
+              <p class="fb-org">{{ $p.org }}{{ with $p.place }} · {{ . }}{{ end }}</p>
+              <p>{{ $p.text }}</p>
+              <p class="fb-links">
+                <a href="{{ $cv }}">[CV, PDF]</a>
+                {{ with $p.post }}{{ with site.GetPage (printf "/blog/%s" .) }} <a href="{{ .RelPermalink }}">[{{ .Title }}]</a>{{ end }}{{ end }}
+              </p>
+              <span class="fb-n">PAGE {{ add $i 1 }} OF {{ $n }}</span>
+            </div>
+            <div class="fb-sk">
+              <svg viewBox="0 0 120 90" role="img" aria-label="Sketch: {{ $p.sketch_label }}">{{ range $p.sketch }}<path d="{{ . }}"/>{{ end }}</svg>
+            </div>
+          </article>
+          {{ end }}
+          <button class="fb-corner" id="fb-corner" type="button" aria-label="Turn to the next page"></button>
+        </div>
+        <div class="fb-ctl">
+          <button type="button" id="fb-prev">[previous page]</button>
+          <button type="button" id="fb-next">[next page]</button>
+          <span class="fb-cnt" id="fb-cnt">1 / {{ $n }}</span>
+        </div>
+      </div>
+      <aside class="fb-aside">
+        <img class="fb-photo" src="{{ "images/cathy-breen-square.jpg" | relURL }}" alt="Cathy Breen" width="600" height="600">
+        <p class="fb-ln">
+          <a href="mailto:{{ site.Params.email }}">[Email]</a>
+          {{ range site.Params.links }}<a href="{{ .url }}">[{{ .name }}]</a>{{ end }}
+          <a href="{{ $cv }}">[CV, PDF]</a>
+        </p>
+        <p class="fb-sm">{{ site.Params.location }}, working with clients in the US and abroad</p>
+        <p class="fb-actions">
+          {{ with site.Params.booking }}<a class="btn" href="{{ . }}">Book a time to talk</a>{{ end }}
+          <a class="btn{{ if site.Params.booking }} btn-ghost{{ end }}" href="{{ $contact.RelPermalink }}">Work with me</a>
+        </p>
+      </aside>
     </div>
-    <img class="portrait" src="{{ site.Params.photo | relURL }}" alt="Portrait of Cathy Breen" width="360" height="540">
+  </div>
+</section>
+
+<section class="fb-sec fb-in-wait" id="about">
+  <div class="wrap">
+    <span class="fb-lab">About</span>
+    <div class="fb-cols">
+      <div class="fb-prose">{{ .Content }}</div>
+      <aside class="fb-aside">
+        <h4>Areas of work</h4>
+        <ul class="fb-plain">{{ range site.Data.skills.areas }}<li>{{ .name }}</li>{{ end }}</ul>
+      </aside>
+    </div>
   </div>
 </section>
 
 {{ $posts := where site.RegularPages "Section" "blog" }}
 {{ with $posts }}
-<section class="writing" aria-labelledby="writing">
+<section class="fb-sec fb-in-wait" id="writing">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="writing">Latest writing</h2>
-      <a href="{{ (site.GetPage "/blog").RelPermalink }}">All posts →</a>
-    </div>
-    {{ $rest := after 1 $posts }}
-    <div class="writing-grid{{ if not $rest }} single{{ end }}">
-      {{ range first 1 $posts }}
-      <article class="feature">
-        <p class="date">{{ .Date.Format "January 2, 2006" }}</p>
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        <p class="excerpt">{{ .Plain | htmlUnescape | truncate 360 }}</p>
-        <a class="read" href="{{ .RelPermalink }}">Read the post →</a>
-      </article>
-      {{ end }}
-      {{ with $rest }}
-      <ul class="more-posts">
-        {{ range first 4 . }}
-        <li>
-          <p class="date">{{ .Date.Format "January 2, 2006" }}</p>
-          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          <p>{{ .Summary | plainify }}</p>
-        </li>
+    <span class="fb-lab">Writing</span>
+    <div class="fb-cols">
+      <div>
+        {{ range first 6 $posts }}
+        <div class="fb-row">
+          <div class="fb-d">{{ .Date.Format "January 2, 2006" }}</div>
+          <div>
+            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+            <p>{{ .Summary | plainify }}</p>
+          </div>
+        </div>
         {{ end }}
-      </ul>
-      {{ end }}
+        <p class="fb-more"><a href="{{ $blog.RelPermalink }}">[All posts]</a></p>
+      </div>
+      <aside class="fb-aside">
+        <h4>News</h4>
+        {{ range $k, $v := site.Data.skills.news }}
+        <div class="fb-row">
+          <div class="fb-d{{ if eq $k 0 }} fb-now{{ end }}">{{ $v.date }}</div>
+          <div><p>{{ $v.text }}</p></div>
+        </div>
+        {{ end }}
+      </aside>
     </div>
   </div>
 </section>
 {{ end }}
 
-<section class="wrap" aria-labelledby="highlights">
-  <h2 id="highlights">Career highlights</h2>
-  <ul class="area-grid">
-    {{ range site.Data.highlights }}
-    <li><h3>{{ .title }}</h3><p>{{ .text }}</p></li>
-    {{ end }}
-  </ul>
-</section>
-
-<section class="band">
-  <div class="wrap two-col">
-    <div class="bio">
-      <h2>About</h2>
-      {{ .Content }}
-    </div>
-    <aside class="side">
-      <h2>News</h2>
-      <ul class="news">
-        {{ range site.Data.skills.news }}
-        <li><span class="date">{{ .date }}</span> {{ .text }}</li>
+<section class="fb-sec fb-in-wait" id="highlights">
+  <div class="wrap">
+    <span class="fb-lab">Career highlights</span>
+    <div class="fb-cols">
+      <div>
+        {{ range site.Data.highlights }}
+        <div class="fb-hl"><h3>{{ .title }}</h3><p>{{ .text }}</p></div>
         {{ end }}
-      </ul>
-    </aside>
+        <p class="fb-more"><a href="{{ (site.GetPage "/experience").RelPermalink }}">[Full experience]</a></p>
+      </div>
+      <aside class="fb-aside">
+        <h4>Education</h4>
+        <ul class="fb-plain">
+          {{ range site.Data.skills.education }}<li><strong>{{ .degree }}</strong><br>{{ .school }}</li>{{ end }}
+        </ul>
+        <h4>Languages</h4>
+        <p>Russian, Spanish</p>
+      </aside>
+    </div>
   </div>
 </section>
 
-<section class="cta">
-  <div class="wrap cta-inner">
-    <p>Facing a growth moment, a leadership transition, or a new office to stand up?</p>
-    <a class="btn btn-light" href="{{ (site.GetPage "/contact").RelPermalink }}">Let's talk</a>
+<section class="fb-sec fb-in-wait" id="boards">
+  <div class="wrap">
+    <span class="fb-lab">Boards and advisory roles</span>
+    <div class="fb-cols">
+      <div>
+        {{ range site.Data.service }}
+        <div class="fb-row">
+          <div class="fb-d">{{ .years }}</div>
+          <div><h3>{{ .role }}</h3><p class="fb-org">{{ .org }}</p></div>
+        </div>
+        {{ end }}
+      </div>
+    </div>
   </div>
 </section>
+
+<section class="fb-sec fb-in-wait" id="contact">
+  <div class="wrap">
+    <span class="fb-lab">Contact</span>
+    <div class="fb-cols">
+      <div>
+        <p>Facing a growth moment, a leadership transition, or a new office to stand up?</p>
+        <p class="fb-actions">
+          {{ with site.Params.booking }}<a class="btn" href="{{ . }}">Book a time to talk</a>{{ end }}
+          <a class="btn{{ if site.Params.booking }} btn-ghost{{ end }}" href="{{ $contact.RelPermalink }}">Let's talk</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+var book=document.getElementById('fb-book');if(!book)return;
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var pgs=[].slice.call(book.querySelectorAll('.fb-pg')),N=pgs.length,cur=0,hold=false;
+var cnt=document.getElementById('fb-cnt');
+book.querySelectorAll('.fb-sk path').forEach(function(p){var l=Math.ceil(p.getTotalLength())+2;p.style.setProperty('--l',l);});
+function setCur(i){cur=(i+N)%N;pgs.forEach(function(p,k){p.classList.toggle('turned',k<cur);p.classList.toggle('cur',k===cur);});cnt.textContent=(cur+1)+' / '+N;}
+function next(){setCur(cur+1)}function prev(){setCur(cur-1)}
+document.getElementById('fb-next').addEventListener('click',next);
+document.getElementById('fb-prev').addEventListener('click',prev);
+var corner=document.getElementById('fb-corner');
+corner.addEventListener('pointerenter',function(ev){if(ev.pointerType==='mouse')next();});
+corner.addEventListener('click',function(ev){if(ev.pointerType!=='mouse')next();});
+book.addEventListener('pointerenter',function(){hold=true});book.addEventListener('pointerleave',function(){hold=false});
+book.addEventListener('focusin',function(){hold=true});book.addEventListener('focusout',function(){hold=false});
+if(rm||innerWidth<600){setCur(0);}else{
+ book.classList.add('riffle');
+ for(var i=1;i<N;i++)setTimeout(setCur,70*i,i);
+ setTimeout(function(){setCur(0);book.classList.remove('riffle');},70*N+200);
+ setInterval(function(){if(!hold&&!document.hidden)next();},9000);
+}
+var waits=document.querySelectorAll('.fb-in-wait');
+if(!rm&&'IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('fb-in');io.unobserve(x.target);}});},{threshold:.12});
+ waits.forEach(function(s){io.observe(s)});
+}else{waits.forEach(function(s){s.classList.add('fb-in')});}
+})();
+</script>
 {{ end }}
