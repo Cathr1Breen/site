@@ -10,7 +10,7 @@ This spring, I expect to visit a university in Hong Kong, nearly a decade after 
 
 One of the more interesting developments is the emergence of large-scale philanthropy as a source of funding for new, privately financed research universities. While China has substantially expanded government and industry investment in research over the past two decades, it is now increasingly leveraging private wealth to build scientific capacity.
 
-Among these examples are the Fuyao University of Science and Technology, established by manufacturing entrepreneur Cao Dewang; the Eastern Institute of Technology in Ningbo, backed by semiconductor billionaire Yu Renrong; and a planned nonprofit research university in Hangzhou supported by Zhong Shanshan, founder of Nongfu Spring. Together, these three initiatives represent ~$12 billion in long-term philanthropic commitments.
+Among the most notable examples are the Fuyao University of Science and Technology, established by manufacturing entrepreneur Cao Dewang; the Eastern Institute of Technology in Ningbo, backed by semiconductor billionaire Yu Renrong; and a planned nonprofit research university in Hangzhou supported by Zhong Shanshan, founder of Nongfu Spring. Together, these three initiatives represent ~$12 billion in long-term philanthropic commitments.
 
 These investments seem to be part of a broader trend. Between 2022 and 2024, philanthropic contributions to Chinese university foundations increased by 38% (in local currency), reaching approximately $2.9 billion. The aggregate value of individual gifts exceeding 10 million yuan (approximately $1.4 million) more than doubled between 2023 and 2024 alone.[[1]](#sources)
 
